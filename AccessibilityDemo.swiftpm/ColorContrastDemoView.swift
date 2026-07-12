@@ -18,7 +18,7 @@ struct ColorContrastDemoView: View {
 
             Section("サービス稼働状況") {
                 ForEach(services) { service in
-                    StatusRow(service: service, mode: mode)
+                    ServiceStatusRow(service: service, mode: mode)
                 }
             }
 
@@ -52,7 +52,7 @@ struct ServiceStatus: Identifiable {
     let isHealthy: Bool
 }
 
-private struct StatusRow: View {
+private struct ServiceStatusRow: View {
     let service: ServiceStatus
     let mode: ExampleMode
 

@@ -36,3 +36,53 @@ struct ExplanationText: View {
             .foregroundStyle(.secondary)
     }
 }
+
+// アクセシビリティ設定の現在値(オン/オフ)を表示する行
+struct StatusRow: View {
+    let name: String
+    let isOn: Bool
+
+    var body: some View {
+        HStack {
+            Text(name)
+            Spacer()
+            Text(isOn ? "オン" : "オフ")
+                .font(.subheadline.bold())
+                .foregroundStyle(isOn ? Color.green : Color.secondary)
+        }
+        // 名前と値をまとめて読み上げる
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// Dynamic Typeサイズの表示名
+func typeSizeName(_ size: DynamicTypeSize) -> String {
+    switch size {
+    case .xSmall: return "xSmall"
+    case .small: return "small"
+    case .medium: return "medium"
+    case .large: return "large(標準)"
+    case .xLarge: return "xLarge"
+    case .xxLarge: return "xxLarge"
+    case .xxxLarge: return "xxxLarge"
+    case .accessibility1: return "アクセシビリティ1"
+    case .accessibility2: return "アクセシビリティ2"
+    case .accessibility3: return "アクセシビリティ3"
+    case .accessibility4: return "アクセシビリティ4"
+    case .accessibility5: return "アクセシビリティ5"
+    @unknown default: return "不明"
+    }
+}
+
+// 画面内プレビュー用の文字サイズ選択
+struct TypeSizePicker: View {
+    @Binding var selection: DynamicTypeSize
+
+    var body: some View {
+        Picker("文字サイズ", selection: $selection) {
+            ForEach(DynamicTypeSize.allCases, id: \.self) { size in
+                Text(typeSizeName(size)).tag(size)
+            }
+        }
+    }
+}

@@ -30,6 +30,10 @@ VoiceOver のデモは実機が必要です(シミュレータでは VoiceOver �
 
 ## 各デモ画面の内容
 
+タブは本の章立てに合わせて「基本 / 視覚サポート / 身体・聴覚・認知 / 設定ステータス」で構成しています。
+
+### 基本タブ(悪い例/良い例の切り替え)
+
 | タブ | テーマ | 悪い例 | 良い例 |
 |---|---|---|---|
 | ラベル | アイコンボタンの読み上げ | ラベルなしで意味が伝わらない・状態が読まれない | `accessibilityLabel` / `accessibilityValue` で名前と状態を伝える。タップ領域も44ptに拡大 |
@@ -37,7 +41,40 @@ VoiceOver のデモは実機が必要です(シミュレータでは VoiceOver �
 | 文字サイズ | Dynamic Type 対応 | 固定フォントサイズ・固定高さ・1行制限で文字が切れる | テキストスタイル(`.body` など)を使い、高さ・行数を固定しない |
 | 色 | 色だけに頼らない・コントラスト | 状態を丸の色だけで表現、低コントラストの注意書き | 色 + アイコンの形 + テキストで状態を表現、十分なコントラスト |
 
-文字サイズのタブには画面内プレビュー用のサイズ選択を付けているので、OSの設定を変えなくても悪い例が崩れる様子をその場で見せられます。
+文字サイズの画面には画面内プレビュー用のサイズ選択を付けているので、OSの設定を変えなくても悪い例が崩れる様子をその場で見せられます。
+
+### 視覚サポートタブ
+
+| デモ | 使用API | 対応するOS設定(設定 > アクセシビリティ) |
+|---|---|---|
+| 太字テキスト | `isBoldTextEnabled` / `\.legibilityWeight` | 画面表示とテキストサイズ > 文字を太くする |
+| カスタムフォントと Dynamic Type | `UIFontMetrics` / `Font.custom(_:size:relativeTo:)` | 画面表示とテキストサイズ > さらに大きな文字 |
+| 透明度を下げる | `isReduceTransparencyEnabled` / `\.accessibilityReduceTransparency` | 画面表示とテキストサイズ > 透明度を下げる |
+| ダークモードとコントラスト | `UIColor { traitCollection in ... }` の4通り色定義 | 画面表示とテキストサイズ > コントラストを上げる |
+| カラー以外での区別 | `shouldDifferentiateWithoutColor` / `isGrayscaleEnabled` | 画面表示とテキストサイズ > カラー以外で区別 |
+| 色の反転 | `accessibilityIgnoresInvertColors` | 画面表示とテキストサイズ > 色を反転(スマート) |
+| 視差効果を減らす | `isReduceMotionEnabled` / `\.accessibilityReduceMotion` | 動作 > 視差効果を減らす |
+| オン/オフラベル | `isOnOffSwitchLabelsEnabled` | 画面表示とテキストサイズ > オン/オフラベル |
+| 読み上げ機能の検知 | `isSpeakSelectionEnabled` / `isSpeakScreenEnabled` | 読み上げコンテンツ |
+| ズームへの通知 | `UIAccessibility.zoomFocusChanged` | ズーム(実機のみ) |
+
+### 身体・聴覚・認知タブ
+
+| デモ | 使用API | 対応するOS設定 |
+|---|---|---|
+| 音声コントロール | `accessibilityInputLabels`(複数の呼び名) | 音声コントロール(日本語は iOS 16 以降) |
+| スイッチコントロールなどの検知 | `isSwitchControlRunning` / `isAssistiveTouchRunning` / `isShakeToUndoEnabled` | スイッチコントロール、タッチ |
+| 字幕 | `isClosedCaptioningEnabled` | 標準字幕とバリアフリー字幕 |
+| 補聴器とモノラルオーディオ | `hearingDevicePairedEar` / `isMonoAudioEnabled` | ヒアリングデバイス、オーディオ/ビジュアル |
+| アクセスガイド | `isGuidedAccessEnabled` / `UIGuidedAccessRestrictionDelegate` | アクセスガイド(実機のみ) |
+
+### 設定ステータスタブ
+
+`UIAccessibility` の各プロパティ(約20項目)の現在値を一覧表示します。各 `〜DidChangeNotification` を購読しているため、設定アプリで切り替えるとリアルタイムに反映されます。「設定変更の検知」パターンそのもののデモであり、登壇・執筆時の説明にも使えます。
+
+### 「オンの状態を再現する」トグルについて
+
+OS設定を変えないと見た目が変わらないデモには、対応後の状態をアプリ内で再現するトグルを付けています。スクショを並べて撮りたいときや、実機が手元にないときに使ってください(実際の設定検知が本来の実装です)。
 
 ## VoiceOver でデモする(実機)
 
@@ -59,6 +96,7 @@ VoiceOver のデモは実機が必要です(シミュレータでは VoiceOver �
 2. 上部のターゲットをシミュレータに切り替える
 3. 照準アイコン(Inspection Pointer)をオンにして、シミュレータ上の要素をクリックすると、Label / Value / Traits(VoiceOver が読み上げる内容)が表示される
 4. 監査(Audit)タブの「Run Audit」で、コントラスト不足やタップ領域不足などの問題を自動検出できる — これ自体も書籍のネタになります
+5. Settings タブでは、色の反転・透明度を下げる・視差効果を減らす・文字サイズなどを**シミュレータに対してその場で切り替え**られます。視覚サポート系デモの動作確認に便利です
 
 ## 文字サイズ(Dynamic Type)の変え方
 

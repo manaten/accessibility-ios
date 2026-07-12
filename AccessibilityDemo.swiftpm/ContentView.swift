@@ -12,32 +12,91 @@ struct ContentView: View {
             }
 
             NavigationStack {
-                LabelDemoView()
+                BasicsListView()
             }
             .tabItem {
-                Label("ラベル", systemImage: "tag")
+                Label("基本", systemImage: "checkmark.seal")
             }
 
             NavigationStack {
-                GroupingDemoView()
+                VisualSupportListView()
             }
             .tabItem {
-                Label("グループ化", systemImage: "square.on.square")
+                Label("視覚", systemImage: "eye")
             }
 
             NavigationStack {
-                DynamicTypeDemoView()
+                OtherSupportListView()
             }
             .tabItem {
-                Label("文字サイズ", systemImage: "textformat.size")
+                // タブバーに収まるよう短い名前にする(画面タイトルは「身体・聴覚・認知」)
+                Label("その他", systemImage: "hand.raised")
             }
 
             NavigationStack {
-                ColorContrastDemoView()
+                StatusDashboardView()
             }
             .tabItem {
-                Label("色", systemImage: "paintpalette")
+                Label("ステータス", systemImage: "gauge")
             }
         }
+    }
+}
+
+// 基本編:VoiceOver対応などの基礎デモ一覧
+struct BasicsListView: View {
+    var body: some View {
+        List {
+            NavigationLink("ラベルとタップ領域") { LabelDemoView() }
+            NavigationLink("グループ化") { GroupingDemoView() }
+            NavigationLink("文字サイズ(Dynamic Type)") { DynamicTypeDemoView() }
+            NavigationLink("色とコントラスト") { ColorContrastDemoView() }
+        }
+        .navigationTitle("基本")
+    }
+}
+
+// 視覚サポート編のデモ一覧
+struct VisualSupportListView: View {
+    var body: some View {
+        List {
+            Section("文字") {
+                NavigationLink("太字テキスト") { BoldTextDemoView() }
+                NavigationLink("カスタムフォントとDynamic Type") { CustomFontDemoView() }
+            }
+            Section("表示") {
+                NavigationLink("透明度を下げる") { ReduceTransparencyDemoView() }
+                NavigationLink("ダークモードとコントラスト") { AdaptiveColorDemoView() }
+                NavigationLink("カラー以外での区別") { DifferentiateWithoutColorDemoView() }
+                NavigationLink("色の反転") { InvertColorsDemoView() }
+                NavigationLink("視差効果を減らす") { ReduceMotionDemoView() }
+            }
+            Section("その他") {
+                NavigationLink("オン/オフラベル") { OnOffLabelsDemoView() }
+                NavigationLink("読み上げ機能の検知") { SpeakStatusDemoView() }
+                NavigationLink("ズームへのフォーカス通知") { ZoomDemoView() }
+            }
+        }
+        .navigationTitle("視覚サポート")
+    }
+}
+
+// 身体・聴覚・認知サポート編のデモ一覧
+struct OtherSupportListView: View {
+    var body: some View {
+        List {
+            Section("身体サポート") {
+                NavigationLink("音声コントロール") { VoiceControlDemoView() }
+                NavigationLink("スイッチコントロールなどの検知") { MotorSupportDemoView() }
+            }
+            Section("聴覚サポート") {
+                NavigationLink("字幕(クローズドキャプション)") { CaptionsDemoView() }
+                NavigationLink("補聴器とモノラルオーディオ") { HearingSupportDemoView() }
+            }
+            Section("認知サポート") {
+                NavigationLink("アクセスガイド") { GuidedAccessDemoView() }
+            }
+        }
+        .navigationTitle("身体・聴覚・認知")
     }
 }
