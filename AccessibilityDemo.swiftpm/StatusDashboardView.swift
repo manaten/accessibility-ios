@@ -123,7 +123,7 @@ private struct StatusSnapshot {
                 Item(name: "色を反転", isOn: UIAccessibility.isInvertColorsEnabled),
                 Item(name: "カラーフィルタ(グレースケール)", isOn: UIAccessibility.isGrayscaleEnabled),
                 Item(name: "視差効果を減らす", isOn: UIAccessibility.isReduceMotionEnabled),
-                Item(name: "ボタンの形", isOn: UIAccessibility.isButtonShapesEnabled),
+                Item(name: "ボタンの形", isOn: UIAccessibility.buttonShapesEnabled),
                 Item(name: "選択項目の読み上げ", isOn: UIAccessibility.isSpeakSelectionEnabled),
                 Item(name: "画面の読み上げ", isOn: UIAccessibility.isSpeakScreenEnabled),
             ],
