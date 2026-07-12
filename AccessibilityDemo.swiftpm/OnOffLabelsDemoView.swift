@@ -41,37 +41,56 @@ struct OnOffLabelsDemoView: View {
     }
 }
 
-// 独自実装のスイッチ。showsLabels が true のとき |/○ ラベルを描画する
+// 独自実装のスイッチ。showsLabels が true のとき |/○ ラベルを描画する。
+// 標準のUISwitchと見分けが付くよう、あえて独自の意匠にしている。
 private struct CustomSwitch: View {
     @Binding var isOn: Bool
     let showsLabels: Bool
 
     var body: some View {
         ZStack(alignment: isOn ? .trailing : .leading) {
-            Capsule()
-                .fill(isOn ? Color.green : Color(uiColor: .systemGray4))
-            Circle()
+            // トラック:カプセルではなく角丸四角 + グラデーション
+            RoundedRectangle(cornerRadius: 10)
+                .fill(
+                    isOn
+                        ? AnyShapeStyle(LinearGradient(
+                            colors: [.indigo, .purple],
+                            startPoint: .leading,
+                            endPoint: .trailing))
+                        : AnyShapeStyle(Color(uiColor: .systemGray5))
+                )
+            RoundedRectangle(cornerRadius: 10)
+                .strokeBorder(Color.secondary.opacity(0.4), lineWidth: 1)
+
+            // ノブ:丸ではなく角丸四角で、テーマのアイコン入り
+            RoundedRectangle(cornerRadius: 7)
                 .fill(Color.white)
-                .frame(width: 26, height: 26)
+                .frame(width: 30, height: 30)
+                .overlay {
+                    Image(systemName: isOn ? "moon.fill" : "sun.max.fill")
+                        .font(.system(size: 14))
+                        .foregroundStyle(isOn ? Color.indigo : Color.orange)
+                }
                 .padding(3)
-                .shadow(radius: 1)
+                .shadow(radius: 1, y: 1)
         }
-        .frame(width: 52, height: 32)
+        .frame(width: 68, height: 36)
         .overlay {
             if showsLabels {
                 HStack {
                     if isOn {
                         Text("|")
-                            .padding(.leading, 9)
+                            .foregroundStyle(Color.white)
+                            .padding(.leading, 13)
                         Spacer()
                     } else {
                         Spacer()
                         Text("○")
-                            .padding(.trailing, 7)
+                            .foregroundStyle(Color.secondary)
+                            .padding(.trailing, 11)
                     }
                 }
-                .font(.caption2.bold())
-                .foregroundStyle(isOn ? Color.white : Color.secondary)
+                .font(.caption.bold())
             }
         }
         .onTapGesture {
