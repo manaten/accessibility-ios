@@ -47,10 +47,24 @@ struct ContentView: View {
 struct BasicsListView: View {
     var body: some View {
         List {
-            NavigationLink("ラベルとタップ領域") { LabelDemoView() }
-            NavigationLink("グループ化") { GroupingDemoView() }
-            NavigationLink("文字サイズ(Dynamic Type)") { DynamicTypeDemoView() }
-            NavigationLink("色とコントラスト") { ColorContrastDemoView() }
+            Section("基本") {
+                NavigationLink("ラベルとタップ領域") { LabelDemoView() }
+                NavigationLink("グループ化") { GroupingDemoView() }
+                NavigationLink("文字サイズ(Dynamic Type)") { DynamicTypeDemoView() }
+                NavigationLink("色とコントラスト") { ColorContrastDemoView() }
+            }
+            Section("VoiceOver応用") {
+                NavigationLink("ポストの読み上げ最適化") { PostCellDemoView() }
+                NavigationLink("見出しジャンプ") { HeaderNavigationDemoView() }
+                NavigationLink("オーディオグラフ") { AudioGraphDemoView() }
+            }
+            Section("テスト") {
+                NavigationLink("監査用サンプル画面") { AuditSampleView() }
+                    // UIテストから画面遷移するためのID
+                    .accessibilityIdentifier("audit-sample-link")
+                NavigationLink("UIテスト用サンプル") { UITestSampleView() }
+                    .accessibilityIdentifier("ui-test-sample-link")
+            }
         }
         .navigationTitle("基本")
     }
