@@ -3,7 +3,8 @@ import XCTest
 // Accessibility Inspector の監査(Audit)をUIテストから自動実行する。
 // performAccessibilityAudit は Xcode 15 / iOS 17 以降で利用可能。
 //
-// 実行方法は UITests/README.md を参照。
+// AccessibilityDemo.xcodeproj を開き、シミュレータを選んで
+// Cmd + U を押すだけで実行できる。
 final class AccessibilityAuditUITests: XCTestCase {
     override func setUpWithError() throws {
         // 1件目の問題で止めず、すべての問題を検出する
@@ -13,7 +14,7 @@ final class AccessibilityAuditUITests: XCTestCase {
     // デモアプリの「監査サンプル」画面には、わざと問題を仕込んである。
     // このテストは失敗することで「監査が問題を検出できる」ことを確認できる。
     func test_監査サンプル画面のアクセシビリティ監査() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.example.accessibility-demo")
+        let app = XCUIApplication()
         app.launch()
 
         app.tabBars.buttons["基本"].tap()
@@ -27,7 +28,7 @@ final class AccessibilityAuditUITests: XCTestCase {
 
     // 監査カテゴリを絞り、特定の検出を「誤検知」として無視する例
     func test_カテゴリ指定と誤検知の無視() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.example.accessibility-demo")
+        let app = XCUIApplication()
         app.launch()
 
         app.tabBars.buttons["基本"].tap()
