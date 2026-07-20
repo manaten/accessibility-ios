@@ -3,16 +3,14 @@ import XCTest
 // accessibilityIdentifier を使って要素を取得し、
 // タップ領域のサイズとラベルを検証するUIテスト。
 //
-// 実行方法は UITests/README.md を参照。
-// (App Playground形式はテストターゲットを持てないため、
-//  別のXcodeプロジェクトからbundleIdentifier経由でデモアプリを起動する)
+// AccessibilityDemo.xcodeproj を開き、シミュレータを選んで
+// Cmd + U を押すだけで実行できる。
 final class AccessibilityDemoUITests: XCTestCase {
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        // 事前に同じシミュレータへインストールしておいたデモアプリを起動する
-        app = XCUIApplication(bundleIdentifier: "com.example.accessibility-demo")
+        app = XCUIApplication()
         app.launch()
     }
 

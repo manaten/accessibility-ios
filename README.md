@@ -2,18 +2,18 @@
 
 書籍のiOS実践編向けに、アクセシビリティの「悪い例」と「良い例」を並べて体験・スクショできるサンプルアプリです。各デモ画面の上部にあるスイッチで、悪い例と良い例を切り替えられます。
 
-SwiftUI 製の App Playground 形式(`AccessibilityDemo.swiftpm`)なので、証明書や複雑なプロジェクト設定なしで、Xcode で開いてすぐ実行できます。
+SwiftUI 製の標準的な Xcode プロジェクト(`AccessibilityDemo.xcodeproj`)です。開いて Cmd + R で実行、Cmd + U でアクセシビリティの自動テストを実行できます。
 
 ## 必要なもの
 
 - Mac(Apple Silicon / Intel どちらでも可)
-- Xcode 15 以降(Mac App Store から無料でインストール。初回は時間がかかります)
+- Xcode 16 以降(Mac App Store から無料でインストール。初回は時間がかかります)
 - Apple Developer Program への加入は **不要**(シミュレータ実行は無料。実機実行も無料のApple IDだけでできます)
 
 ## 実行方法
 
 1. このリポジトリをクローン(または ZIP でダウンロード)する
-2. `AccessibilityDemo.swiftpm` をダブルクリックすると Xcode が開く
+2. `AccessibilityDemo.xcodeproj` をダブルクリックすると Xcode が開く
 3. ウィンドウ上部中央のデバイス選択から「iPhone 16」などのシミュレータを選ぶ
 4. 左上の ▶(Run)ボタンを押す(ショートカット: Cmd + R)
 
@@ -25,7 +25,7 @@ VoiceOver のデモは実機が必要です(シミュレータでは VoiceOver �
 
 1. iPhone を USB ケーブルで Mac につなぐ
 2. Xcode のデバイス選択で自分の iPhone を選ぶ
-3. 初回は署名エラーが出るので、プロジェクト設定(左ペインで `AccessibilityDemo` を選択)の Signing で自分の Apple ID を追加し、Team に選ぶ
+3. 初回は署名エラーが出るので、左ペインで青いプロジェクトアイコンを選択 → TARGETS の `AccessibilityDemo` → 「Signing & Capabilities」タブで自分の Apple ID を追加し、Team に選ぶ
 4. iPhone 側で「設定 > 一般 > VPNとデバイス管理」から開発者を信頼する
 
 ## 各デモ画面の内容
@@ -133,7 +133,7 @@ xcrun simctl status_bar booted override --time "9:41" --batteryState charged --b
 
 ## 自動テスト(UITests フォルダ)
 
-`accessibilityIdentifier` を使った要素検証テストと、`performAccessibilityAudit` による監査の自動実行テストを `UITests/` に用意しています。App Playground 形式はテストターゲットを持てないため、別のXcodeプロジェクトのUIテストからデモアプリを `bundleIdentifier` 指定で起動する方式です。実行手順は [UITests/README.md](UITests/README.md) を参照してください。
+`accessibilityIdentifier` を使った要素検証テストと、`performAccessibilityAudit` による監査の自動実行テストを `UITests/` に用意しています。**プロジェクトを開いて Cmd + U を押すだけ**で実行できます(iOS 17 以降のシミュレータが必要)。監査テストは、わざと問題を仕込んだ「監査サンプル」画面を検査するため**失敗するのが正常**です。詳細は [UITests/README.md](UITests/README.md) を参照してください。
 
 ## 参考リンク
 
