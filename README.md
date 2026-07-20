@@ -43,6 +43,21 @@ VoiceOver のデモは実機が必要です(シミュレータでは VoiceOver �
 
 文字サイズの画面には画面内プレビュー用のサイズ選択を付けているので、OSの設定を変えなくても悪い例が崩れる様子をその場で見せられます。
 
+### 基本タブ > VoiceOver応用
+
+| デモ | 使用API | 内容 |
+|---|---|---|
+| ポストの読み上げ最適化 | `accessibilityLabel` の結合 / `accessibilityAction(named:)` / `accessibilityCustomContent`(AXCustomContentProvider相当) | SNSのポストセルの読み上げを「未対応 → すべて連結 → Custom Content API」の3段階で切り替えて比較 |
+| 見出しジャンプ | `.accessibilityAddTraits(.isHeader)`(`accessibilityTraits = .header` 相当) | 横スクロールカルーセルが並ぶ画面で、ローターの「見出し」によるセクションジャンプを体験 |
+| オーディオグラフ | `AXChartDescriptorRepresentable` + `.accessibilityChartDescriptor`(AXChart相当) | 棒グラフを音のピッチで「可聴化」。ローターの「オーディオグラフ」から再生 |
+
+### 基本タブ > テスト
+
+| 画面 | 内容 |
+|---|---|
+| 監査用サンプル画面 | 低コントラスト・小さいタップ領域・ラベルなし・固定フォントサイズをわざと仕込んだ画面。Accessibility Inspector の Audit や `performAccessibilityAudit` の題材 |
+| UIテスト用サンプル | `accessibilityIdentifier` を付けた要素。`UITests/` のテストコードが検証する対象 |
+
 ### 視覚サポートタブ
 
 | デモ | 使用API | 対応するOS設定(設定 > アクセシビリティ) |
@@ -115,6 +130,10 @@ xcrun simctl status_bar booted override --time "9:41" --batteryState charged --b
 ```
 
 元に戻すには `xcrun simctl status_bar booted clear` を実行します。
+
+## 自動テスト(UITests フォルダ)
+
+`accessibilityIdentifier` を使った要素検証テストと、`performAccessibilityAudit` による監査の自動実行テストを `UITests/` に用意しています。App Playground 形式はテストターゲットを持てないため、別のXcodeプロジェクトのUIテストからデモアプリを `bundleIdentifier` 指定で起動する方式です。実行手順は [UITests/README.md](UITests/README.md) を参照してください。
 
 ## 参考リンク
 
