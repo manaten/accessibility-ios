@@ -155,10 +155,10 @@
 				};
 			};
 			buildConfigurationList = 1A0000000000000000000011 /* Build configuration list for PBXProject "AccessibilityDemo" */;
-			developmentRegion = en;
+			developmentRegion = ja;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+				ja,
 				Base,
 			);
 			mainGroup = 1A0000000000000000000004;
